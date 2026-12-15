@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #E0F2FE;
+    color: #0f172a;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 4%;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #000;
+    margin-bottom: 18px;
+}
+
+.baris-kontrol {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.kotak-bulan,
+.tombol-beranda {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    background-color: #0B477F;
+    color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.kotak-bulan {
+    gap: 8px;
+    padding: 0 14px;
+    font-size: 15px;
+}
+
+.kotak-bulan label {
+    white-space: nowrap;
+}
+
+.kotak-bulan select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    padding-right: 2px;
+    cursor: pointer;
+}
+
+.kotak-bulan select option {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+.tombol-beranda {
+    width: 44px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.tombol-beranda:hover {
+    background-color: #0B477F;
+}
+
+.ikon-bulan,
+.ikon-beranda {
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) invert(1);
+    flex-shrink: 0;
+}
+
+.ikon-bulan {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.ikon-beranda {
+    width: 22px;
+    height: 22px;
+}
+
+.judul-bulan {
+    font-size: 20px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 12px;
+}
+
+.kotak-kosong {
+    padding: 26px 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 16px;
+    color: #475569;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.baris {
+    display: grid;
+    grid-template-columns: 1.35fr 1.5fr 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    background-color: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.waktu {
+    font-size: 16px;
+    color: #334155;
+}
+
+.keterangan {
+    font-size: 17px;
+    font-weight: 600;
+    color: #0f172a;
+    word-break: break-word;
+}
+
+.nominal {
+    text-align: right;
+    font-size: 17px;
+    font-weight: bold;
+    color: #dc2626;
+}
+
+.nominal.pemasukan {
+    color: #16a34a;
+}
+
+
+
+
+/* =====================================================================
+   TAMBAHAN: tombol "Kembali" (panah + teks) di kiri + RESPONSIF
+   (kode di atas tidak diubah)
+   ===================================================================== */
+.baris-kontrol {
+    justify-content: space-between;
+}
+
+.tombol-beranda {
+    width: auto;
+    padding: 0 16px;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* panah aslinya menunjuk ke kanan, dibalik agar menunjuk ke kiri (kembali) */
+.tombol-beranda .ikon-beranda {
+    transform: scaleX(-1);
+}
+
+.teks-kembali {
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 16px 14px;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 14px;
+    }
+
+    .kotak-bulan {
+        padding: 0 10px;
+        font-size: 14px;
+    }
+
+    .kotak-bulan select {
+        font-size: 14px;
+        max-width: 140px;
+    }
+
+    .tombol-beranda {
+        padding: 0 12px;
+        font-size: 14px;
+    }
+
+    .baris {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 14px;
+    }
+
+    .waktu {
+        font-size: 14px;
+    }
+
+    .keterangan,
+    .nominal {
+        font-size: 16px;
+    }
+
+    .nominal {
+        text-align: left;
+    }
+}
+
+@media (max-width: 380px) {
+    .baris-kontrol {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .kotak-bulan select {
+        max-width: 112px;
+    }
+}

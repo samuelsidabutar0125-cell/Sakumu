@@ -1,0 +1,341 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #E0F2FE;
+    color: #0f172a;
+    min-height: 100vh;
+}
+
+.wadah {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 4% 36px;
+}
+
+.judul-halaman {
+    font-size: 30px;
+    color: #111111;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.baris-rentang {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 18px;
+}
+
+.area-rentang {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.tombol-rentang,
+.tombol-kembali,
+.tombol-terapkan {
+    background-color: #0b4a82;
+    color: #ffffff;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tombol-rentang:hover,
+.tombol-kembali:hover,
+.tombol-terapkan:hover {
+    background-color: #083763;
+}
+
+.tombol-rentang {
+    padding: 9px 14px;
+    font-size: 13px;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.18);
+}
+
+.tombol-kalender {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.tombol-kalender:hover {
+    background-color: #f0f9ff;
+}
+
+.gambar-kalender {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.kotak-total,
+.kotak-tabel {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
+}
+
+.kotak-total {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.judul-total {
+    font-size: 16px;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.nominal-total {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.judul-tabel {
+    font-size: 18px;
+    font-weight: bold;
+    color: #111111;
+    margin-bottom: 14px;
+}
+
+.tabel-kategori {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabel-kategori th {
+    text-align: left;
+    padding: 13px 20px;
+    background-color: #bfe3f8;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.tabel-kategori td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+.isi-kategori {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.gambar-kategori {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.tabel-kategori th.kolom-kanan,
+.tabel-kategori td.kolom-kanan {
+    text-align: right;
+    padding-right: 20px;
+    white-space: nowrap;
+}
+
+.baris-kosong {
+    text-align: center;
+    color: #64748b;
+    padding: 22px 12px;
+}
+
+.aksi-bawah {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.tombol-kembali {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 240px;
+    padding: 13px 36px;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.lapisan-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.45);
+    justify-content: center;
+    align-items: center;
+}
+
+.lapisan-popup.tampil {
+    display: flex;
+}
+
+.kotak-popup {
+    width: 100%;
+    max-width: 480px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 18px 22px 22px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+}
+
+.kepala-popup {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: #0b4a82;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.formulir-rentang {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.baris-tanggal {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.kolom-tanggal {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.kolom-tanggal label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.kolom-tanggal input[type="date"] {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #0f172a;
+    background-color: #f8fafc;
+}
+
+.wadah-terapkan {
+    display: flex;
+    justify-content: center;
+}
+
+.tombol-terapkan {
+    min-width: 130px;
+    padding: 9px 22px;
+    font-size: 14px;
+}
+
+
+/* =====================================================================
+   TAMBAHAN: ikon kalender di dalam tombol biru + RESPONSIF
+   (kode di atas tidak diubah)
+   ===================================================================== */
+.tombol-rentang {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gambar-kalender-dalam {
+    width: 22px;
+    height: 22px;
+    padding: 2px;
+    background-color: #ffffff;
+    border-radius: 4px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* tombol kalender terpisah disembunyikan karena ikonnya sudah masuk ke tombol biru
+   (elemennya tetap ada agar JavaScript lama tidak error) */
+.tombol-kalender {
+    display: none;
+}
+
+.kotak-tabel {
+    overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+    .wadah {
+        padding: 12px 14px 28px;
+    }
+
+    .judul-halaman {
+        font-size: 24px;
+    }
+
+    .baris-rentang {
+        justify-content: center;
+    }
+
+    .tombol-rentang {
+        font-size: 12.5px;
+        padding: 9px 12px;
+    }
+
+    .kotak-total,
+    .kotak-tabel {
+        padding: 16px 14px;
+    }
+
+    .nominal-total {
+        font-size: 26px;
+    }
+
+    .tabel-kategori th,
+    .tabel-kategori td {
+        padding: 11px 10px;
+        font-size: 14px;
+    }
+
+    .tombol-kembali {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .kotak-popup {
+        max-width: 92vw;
+        padding: 16px 14px 18px;
+    }
+
+    .baris-tanggal {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+}
