@@ -1,0 +1,258 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #E0F2FE;
+  color: #0F172A;
+  margin: 0;
+  padding: 32px 24px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.halaman-data-pribadi {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.halaman-data-pribadi h1 {
+  margin: 0;
+  font-size: 28px;
+  text-align: center;
+}
+
+.area-foto-profil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.foto-profil-aktif {
+  display: block;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  color: transparent;
+  font-size: 0;
+}
+
+.foto-profil-aktif.terisi {
+  border: none;
+  background-color: transparent;
+}
+
+
+.tombol-ubah-foto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border: none;
+  background-color: transparent;
+  color: #3B82F6;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tombol-ubah-foto:hover {
+  opacity: 0.8;
+}
+
+.ikon-camera {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.popup-avatar {
+  display: none;
+}
+
+.popup-avatar.aktif {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(15, 23, 42, 0.35);
+  z-index: 999;
+}
+
+.kotak-popup-avatar {
+  width: 100%;
+  max-width: 450px;
+  padding: 24px 26px;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+}
+
+.judul-popup-avatar {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #0F172A;
+}
+
+.daftar-avatar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.pilihan-avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.pilihan-avatar:hover,
+.pilihan-avatar.terpilih {
+  border-color: #0B477F;
+}
+
+.aksi-popup-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.tutup-popup-avatar,
+.simpan-popup-avatar {
+  padding: 9px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: #0B477F;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tutup-popup-avatar {
+  background-color: #E2E8F0;
+  color: #1E293B;
+}
+
+.tutup-popup-avatar:hover {
+  background-color: #CBD5E1;
+}
+
+.simpan-popup-avatar:hover {
+  background-color: #083763;
+}
+
+.info-akun-terkunci {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-akun-terkunci p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.nama-lengkap,
+.email-user {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  background-color: #F1F5F9;
+  color: #334155;
+  font-size: 15px;
+  outline: none;
+}
+
+.aksi-bawah-profil {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.tombol-kembali {
+  display: inline-block;
+  min-width: 240px;
+  padding: 13px 32px;
+  border-radius: 10px;
+  background-color: #0B477F;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+
+.tombol-kembali:hover {
+  background-color: #083763;
+}
+
+
+
+
+
+
+/* =====================================================================
+   TAMBAHAN: RESPONSIF (kode di atas tidak diubah)
+   ===================================================================== */
+@media (max-width: 480px) {
+  body {
+    padding: 22px 14px;
+  }
+
+  .halaman-data-pribadi h1 {
+    font-size: 24px;
+  }
+
+  .kotak-popup-avatar {
+    padding: 20px 16px;
+  }
+
+  .daftar-avatar {
+    gap: 12px;
+  }
+
+  .pilihan-avatar {
+    width: 68px;
+    height: 68px;
+  }
+
+  .tombol-kembali {
+    min-width: 0;
+    width: 100%;
+  }
+}
