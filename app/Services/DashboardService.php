@@ -29,14 +29,14 @@ class DashboardService
             ->get();
 
         return [
-            'totalPemasukan'   => $pemasukan,
+            'totalPemasukan' => $pemasukan,
             'totalPengeluaran' => $pengeluaran,
-            'saldo'            => $saldo,
-            'saldoRendah'      => $saldo > 0 && $saldo <= self::BATAS_SALDO,
-            'saldoHabis'       => $saldo <= 0,
-            'notifSukses'      => $saldo > self::BATAS_SALDO,
-            'riwayatHariIni'   => $riwayatHariIni,
-            'riwayatTerbaru'   => $riwayatHariIni, // Tetap dikirim agar kompatibel jika Blade masih memanggil nama lama
+            'saldo' => $saldo,
+            'saldoRendah' => $saldo > 0 && $saldo <= self::BATAS_SALDO,
+            'saldoHabis' => $saldo <= 0,
+            'notifSukses' => $saldo > self::BATAS_SALDO,
+            'riwayatHariIni' => $riwayatHariIni,
+            'riwayatTerbaru' => $riwayatHariIni, // Tetap dikirim agar kompatibel jika Blade masih memanggil nama lama
         ];
     }
 }

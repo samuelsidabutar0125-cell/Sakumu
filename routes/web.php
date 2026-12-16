@@ -4,6 +4,7 @@ use App\Http\Controllers\AnalisisController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\RiwayatController;
 use App\Http\Controllers\SaldoController;
 use App\Http\Controllers\TransaksiController;
@@ -18,10 +19,19 @@ Route::get('/', function () {
 
 // Hanya untuk tamu (belum login)
 Route::middleware('guest')->group(function () {
+    Route::get('/onboarding', fn () => view('onboarding'))->name('onboarding');
+
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/daftar', [AuthController::class, 'register'])->name('register.proses');
+
+    Route::get('/lupa-password', [ResetPasswordController::class, 'showLupaPassword'])->name('password.request');
+    Route::post('/lupa-password', [ResetPasswordController::class, 'kirimOtp'])->name('password.email');
+    Route::get('/verifikasi', [ResetPasswordController::class, 'showVerifikasi'])->name('password.verify.form');
+    Route::post('/verifikasi', [ResetPasswordController::class, 'verifikasiOtp'])->name('password.verify');
+    Route::get('/password-baru', [ResetPasswordController::class, 'showPasswordBaru'])->name('password.reset.form');
+    Route::post('/password-baru', [ResetPasswordController::class, 'simpanPasswordBaru'])->name('password.update');
 });
 
 // Hanya untuk pengguna yang sudah login
