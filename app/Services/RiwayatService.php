@@ -10,7 +10,7 @@ class RiwayatService
 {
     public function perBulan(int $userId, string $bulan): array
     {
-        $awal = Carbon::createFromFormat('Y-m-d', $bulan . '-01')->startOfDay();
+        $awal = Carbon::createFromFormat('Y-m-d', $bulan.'-01')->startOfDay();
 
         $transaksi = Transaksi::with('kategori')
             ->where('user_id', $userId)
@@ -30,9 +30,16 @@ class RiwayatService
             ->sortDesc()
             ->values();
 
+        // Ambil bulan dan tahun paling awal user mulai mencatat
+        $pertama = Transaksi::where('user_id', $userId)->min('tanggal');
+        $mulaiMencatat = $pertama
+            ? Bulan::label(Carbon::parse($pertama)->format('Y-m'))
+            : Bulan::label($bulan);
+
         return [
             'bulan' => $bulan,
             'labelBulan' => Bulan::label($bulan),
+            'mulaiMencatat' => $mulaiMencatat,
             'daftarBulan' => $daftarBulan,
             'transaksi' => $transaksi,
         ];

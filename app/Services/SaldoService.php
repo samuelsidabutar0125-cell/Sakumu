@@ -18,10 +18,20 @@ class SaldoService
         ];
     }
 
+    /** Cek apakah user sudah mengisi uang saku di bulan berjalan. */
+    public function sudahIsiBulanIni(int $userId): bool
+    {
+        return Transaksi::where('user_id', $userId)
+            ->where('jenis', 'pemasukan')
+            ->whereYear('tanggal', now()->year)
+            ->whereMonth('tanggal', now()->month)
+            ->exists();
+    }
+
     /** Melempar ValidationException kalau bulan itu sudah diisi. */
     public function simpan(int $userId, string $bulan, int|string $nominal): Transaksi
     {
-        $awalBulan = Carbon::createFromFormat('Y-m-d', $bulan . '-01')->startOfDay();
+        $awalBulan = Carbon::createFromFormat('Y-m-d', $bulan.'-01')->startOfDay();
 
         $sudahAda = Transaksi::where('user_id', $userId)
             ->where('jenis', 'pemasukan')
@@ -31,7 +41,7 @@ class SaldoService
 
         if ($sudahAda) {
             throw ValidationException::withMessages([
-                'bulan' => 'Uang saku ' . Bulan::label($bulan) . ' sudah pernah diisi! Hanya bisa 1 kali dalam sebulan.',
+                'bulan' => 'Uang saku '.Bulan::label($bulan).' sudah pernah diisi! Hanya bisa 1 kali dalam sebulan.',
             ]);
         }
 

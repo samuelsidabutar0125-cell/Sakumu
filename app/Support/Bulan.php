@@ -19,7 +19,7 @@ class Bulan
     {
         [$tahun, $bulan] = explode('-', $tahunBulan);
 
-        return self::NAMA[(int) $bulan] . ' ' . $tahun;
+        return self::NAMA[(int) $bulan].' '.$tahun;
     }
 
     /** Dua belas bulan pada satu tahun: ['2026-01' => 'Januari 2026', ...] */
@@ -27,7 +27,7 @@ class Bulan
     {
         $hasil = [];
         foreach (self::NAMA as $nomor => $nama) {
-            $hasil[sprintf('%04d-%02d', $tahun, $nomor)] = $nama . ' ' . $tahun;
+            $hasil[sprintf('%04d-%02d', $tahun, $nomor)] = $nama.' '.$tahun;
         }
 
         return $hasil;

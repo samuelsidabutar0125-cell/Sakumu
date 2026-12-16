@@ -1,40 +1,16 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Controllers;
 
-use App\Models\Transaksi;
+use App\Services\DashboardService;
+use Illuminate\Support\Facades\Auth;
 
-class DashboardService
+class DashboardController extends Controller
 {
-    /** Di bawah batas ini gambar dompet berubah sedih. */
-    private const BATAS_SALDO = 50000;
+    public function __construct(private DashboardService $dashboardService) {}
 
-    public function ringkasan(int $userId): array
+    public function index()
     {
-        $total = Transaksi::where('user_id', $userId)
-            ->selectRaw('jenis, SUM(nominal) as total')
-            ->groupBy('jenis')
-            ->pluck('total', 'jenis');
-
-        $pemasukan = (float) ($total['pemasukan'] ?? 0);
-        $pengeluaran = (float) ($total['pengeluaran'] ?? 0);
-        $saldo = $pemasukan - $pengeluaran;
-
-        $riwayatTerbaru = Transaksi::with('kategori')
-            ->where('user_id', $userId)
-            ->where('jenis', 'pengeluaran')
-            ->orderByDesc('tanggal')
-            ->orderByDesc('id')
-            ->limit(3)
-            ->get();
-
-        return [
-            'totalPemasukan' => $pemasukan,
-            'totalPengeluaran' => $pengeluaran,
-            'saldo' => $saldo,
-            'saldoRendah' => $saldo < self::BATAS_SALDO,
-            'notifSukses' => $saldo > 0,
-            'riwayatTerbaru' => $riwayatTerbaru,
-        ];
+        return view('dashboard', ['user' => Auth::user()] + $this->dashboardService->ringkasan(Auth::id()));
     }
 }

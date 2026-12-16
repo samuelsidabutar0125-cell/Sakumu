@@ -5,12 +5,16 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Services\AuthService;
+use App\Services\SaldoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function __construct(private AuthService $authService) {}
+    public function __construct(
+        private AuthService $authService,
+        private SaldoService $saldoService
+    ) {}
 
     public function showRegister()
     {
@@ -37,6 +41,10 @@ class AuthController extends Controller
     {
         if ($this->authService->login($request->validated())) {
             $request->session()->regenerate();
+
+            if (! $this->saldoService->sudahIsiBulanIni(Auth::id())) {
+                return redirect()->route('saldo.create');
+            }
 
             return redirect()->intended(route('dashboard'));
         }

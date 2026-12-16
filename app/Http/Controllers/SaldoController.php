@@ -23,6 +23,6 @@ class SaldoController extends Controller
         $this->saldoService->simpan(Auth::id(), $data['bulan'], $data['nominal']);
 
         return redirect()->route('dashboard')
-            ->with('sukses', 'Saldo awal bulan ' . Bulan::label($data['bulan']) . ' berhasil disimpan!');
+            ->with('sukses', 'Saldo awal bulan '.Bulan::label($data['bulan']).' berhasil disimpan!');
     }
 }

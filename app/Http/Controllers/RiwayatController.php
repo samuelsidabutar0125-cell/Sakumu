@@ -1,38 +1,17 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Controllers;
 
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Validator;
+use App\Http\Requests\RiwayatRequest;
+use App\Services\RiwayatService;
+use Illuminate\Support\Facades\Auth;
 
-class AnalisisRequest extends FormRequest
+class RiwayatController extends Controller
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
+    public function __construct(private RiwayatService $riwayatService) {}
 
-    /** Rentang tanggal kosong/salah -> awal bulan sampai hari ini. */
-    protected function prepareForValidation(): void
+    public function index(RiwayatRequest $request)
     {
-        $cek = Validator::make($this->query(), [
-            'dari' => ['required', 'date_format:Y-m-d'],
-            'sampai' => ['required', 'date_format:Y-m-d', 'after_or_equal:dari'],
-        ]);
-
-        if ($cek->fails()) {
-            $this->merge([
-                'dari' => now()->startOfMonth()->toDateString(),
-                'sampai' => now()->toDateString(),
-            ]);
-        }
-    }
-
-    public function rules(): array
-    {
-        return [
-            'dari' => ['required', 'date_format:Y-m-d'],
-            'sampai' => ['required', 'date_format:Y-m-d', 'after_or_equal:dari'],
-        ];
+        return view('riwayat', $this->riwayatService->perBulan(Auth::id(), $request->validated('bulan')));
     }
 }
