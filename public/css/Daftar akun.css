@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #E0F2FE;
+  color: #0F172A;
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.kartu-daftar {
+  width: 100%;
+  max-width: 420px;
+  background-color: #FFFFFF;
+  border-radius: 18px;
+  padding: 22px 28px;
+  box-shadow: 0 8px 24px #333333(15, 23, 42, 0.08);
+}
+
+.logo-daftar {
+  display: block;
+  margin: 0 auto 8px;
+  width: 200px;
+  max-height: 145px;
+  height: auto;
+  object-fit: contain;
+}
+
+.kartu-daftar h2 {
+  text-align: center;
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+
+.subjudul-daftar {
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #334155;
+  margin: 0 0 18px;
+}
+
+.kartu-daftar label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 12px 0 6px;
+}
+
+.input-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+}
+
+.input-box > img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.input-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #0F172A;
+  background: transparent;
+}
+
+.toggle-sandi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggle-sandi img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.tombol-daftar-sekarang {
+  display: block;
+  width: fit-content;
+  min-width: 190px;
+  margin: 20px auto 0;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 12px;
+  background-color: #0B477F;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tombol-daftar-sekarang:hover {
+  background-color: #083661;
+}
+
+.teks-masuk {
+  text-align: center;
+  font-size: 14px;
+  color: #475569;
+  margin: 14px 0 0;
+}
+
+.teks-masuk a {
+  color: #0F172A;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+/* =====================================================================
+   TAMBAHAN: perbaikan bayangan kartu (nilai lama tidak valid) + RESPONSIF
+   ===================================================================== */
+.kartu-daftar {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 14px;
+    align-items: flex-start;
+  }
+
+  .kartu-daftar {
+    padding: 20px 18px;
+    margin-top: 4px;
+  }
+
+  .logo-daftar {
+    width: 160px;
+    max-height: 120px;
+  }
+
+  .kartu-daftar h2 {
+    font-size: 20px;
+  }
+
+  .subjudul-daftar {
+    font-size: 13.5px;
+  }
+
+  .tombol-daftar-sekarang {
+    width: 100%;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 481px) {
+  body {
+    align-items: flex-start;
+  }
+}

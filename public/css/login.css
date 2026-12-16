@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #E0F2FE;
+  color: #0F172A;
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.kartu-login {
+  width: 100%;
+  max-width: 420px;
+  background-color: #FFFFFF;
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.logo-login {
+  display: block;
+  margin: 0 auto 8px;
+  width: 210px;
+  max-height: 165px;
+  height: auto;
+  object-fit: contain;
+}
+
+.kartu-login h2 {
+  text-align: center;
+  font-size: 22px;
+  margin: 0 0 18px;
+}
+
+.kartu-login label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 12px 0 6px;
+}
+
+.input-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+}
+
+.input-box > img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.input-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #0F172A;
+  background: transparent;
+}
+
+.toggle-sandi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggle-sandi img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.baris-lupa-sandi {
+  text-align: right;
+  margin-top: 8px;
+}
+
+.lupa-sandi {
+  font-size: 13px;
+  color: #0F172A;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.tombol-masuk {
+  display: block;
+  width: fit-content;
+  min-width: 170px;
+  margin: 20px auto 0;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 12px;
+  background-color: #0B477F;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tombol-masuk:hover {
+  background-color: #0B477F;
+}
+
+.teks-daftar {
+  text-align: center;
+  font-size: 14px;
+  color: #475569;
+  margin: 14px 0 0;
+}
+
+.teks-daftar a {
+  color: #0F172A;
+  font-weight: bold;
+  text-decoration: underline;
+}
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+/* =====================================================================
+   TAMBAHAN: RESPONSIF (kode di atas tidak diubah)
+   ===================================================================== */
+@media (max-width: 480px) {
+  body {
+    padding: 14px;
+    align-items: flex-start;
+  }
+
+  .kartu-login {
+    padding: 20px 18px;
+    margin-top: 4px;
+  }
+
+  .logo-login {
+    width: 170px;
+    max-height: 130px;
+  }
+
+  .kartu-login h2 {
+    font-size: 19px;
+  }
+
+  .tombol-masuk {
+    width: 100%;
+  }
+}
+
+@media (max-height: 640px) and (min-width: 481px) {
+  body {
+    align-items: flex-start;
+  }
+}
