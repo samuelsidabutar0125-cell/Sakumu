@@ -1,30 +1,25 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Services;
 
 use App\Models\Transaksi;
-use Illuminate\Support\Facades\Auth;
 
-class DashboardController extends Controller
+class DashboardService
 {
-    /** Batas saldo: di bawah ini gambar dompet berubah sedih (sama seperti dashsbord.js). */
+    /** Di bawah batas ini gambar dompet berubah sedih. */
     private const BATAS_SALDO = 50000;
 
-    public function index()
+    public function ringkasan(int $userId): array
     {
-        $userId = Auth::id();
+        $total = Transaksi::where('user_id', $userId)
+            ->selectRaw('jenis, SUM(nominal) as total')
+            ->groupBy('jenis')
+            ->pluck('total', 'jenis');
 
-        $totalPemasukan = (float) Transaksi::where('user_id', $userId)
-            ->where('jenis', 'pemasukan')
-            ->sum('nominal');
+        $pemasukan = (float) ($total['pemasukan'] ?? 0);
+        $pengeluaran = (float) ($total['pengeluaran'] ?? 0);
+        $saldo = $pemasukan - $pengeluaran;
 
-        $totalPengeluaran = (float) Transaksi::where('user_id', $userId)
-            ->where('jenis', 'pengeluaran')
-            ->sum('nominal');
-
-        $saldo = $totalPemasukan - $totalPengeluaran;
-
-        // Tiga pengeluaran terbaru untuk tabel di dashboard
         $riwayatTerbaru = Transaksi::with('kategori')
             ->where('user_id', $userId)
             ->where('jenis', 'pengeluaran')
@@ -33,14 +28,13 @@ class DashboardController extends Controller
             ->limit(3)
             ->get();
 
-        return view('dashboard', [
-            'user' => Auth::user(),
-            'totalPemasukan' => $totalPemasukan,
-            'totalPengeluaran' => $totalPengeluaran,
+        return [
+            'totalPemasukan' => $pemasukan,
+            'totalPengeluaran' => $pengeluaran,
             'saldo' => $saldo,
-            'saldoRendah' => $saldo < self::BATAS_SALDO,   // dompet sedih / senang
-            'notifSukses' => $saldo > 0,                   // notifikasi penghargaan / peringatan
+            'saldoRendah' => $saldo < self::BATAS_SALDO,
+            'notifSukses' => $saldo > 0,
             'riwayatTerbaru' => $riwayatTerbaru,
-        ]);
+        ];
     }
 }
