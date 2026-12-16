@@ -37,8 +37,5 @@ class Transaksi extends Model
     {
         return $this->belongsTo(Kategori::class, 'kategori_id');
     }
-    public function transaksi()
-{
-    return $this->hasMany(Transaksi::class);
-}
+    
 }
