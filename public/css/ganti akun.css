@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #E0F2FE;
+  color: #0F172A;
+  min-height: 100vh;
+  padding: 40px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.halaman-ganti-akun {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.halaman-ganti-akun h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.daftar-akun {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kartu-akun {
+  width: 100%;
+  padding: 15px 20px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.kartu-akun:hover,
+.tombol-masuk-akun-lain:hover {
+  background-color: #F8FAFC;
+}
+
+.avatar-akun {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.detail-akun {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.nama-akun {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.email-akun {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.ikon-tanda-aktif {
+  display: none;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  margin-left: auto;
+}
+
+.ikon-tanda-aktif.aktif {
+  display: inline-block;
+}
+
+.aksi-ganti-akun {
+  width: 50%;
+  min-width: 260px;
+  max-width: 310px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tombol-masuk-akun-lain,
+.tombol-kembali {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.tombol-masuk-akun-lain {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.tombol-kembali {
+  background-color: #8D1E20;
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.tombol-kembali:hover {
+  background-color: #8D1E20;
+}
+
+.ikon-tambah-akun {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+
+/* =====================================================================
+   TAMBAHAN: RESPONSIF (kode di atas tidak diubah)
+   ===================================================================== */
+.kartu-akun {
+  cursor: pointer;
+}
+
+.detail-akun {
+  min-width: 0;
+}
+
+.email-akun,
+.nama-akun {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 24px 14px;
+  }
+
+  .halaman-ganti-akun {
+    margin-top: 8px;
+  }
+
+  .halaman-ganti-akun h1 {
+    font-size: 26px;
+  }
+
+  .kartu-akun {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .avatar-akun {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .aksi-ganti-akun {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,170 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #E0F2FE;
+  color: #0F172A;
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.kartu-verifikasi {
+  width: 100%;
+  max-width: 560px;
+  background-color: #FFFFFF;
+  border-radius: 18px;
+  padding: 36px 42px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+
+.kartu-verifikasi h2 {
+  text-align: center;
+  font-size: 23px;
+  margin: 0 0 10px;
+}
+
+.deskripsi-langkah {
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #334155;
+  margin: 0 0 22px;
+}
+
+.deretan-kode-6 {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.kotak-kode {
+  width: 48px;
+  height: 54px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #0F172A;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+}
+
+.kotak-kode:focus {
+  outline: none;
+  border-color: #0B477F;
+}
+
+.info-waktu {
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: bold;
+  color: #334155;
+  margin: 0 0 10px;
+}
+
+.pesan-status {
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.45;
+  color: #B91C1C;
+  margin: 0 0 16px;
+}
+
+a.tombol-utama,
+.tombol-utama {
+  display: block;
+  width: fit-content;
+  min-width: 220px;
+  margin: 4px auto 0;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background-color: #0B477F;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.tombol-utama:hover,
+.tombol-utama:hover {
+  background-color: #083661;
+  text-decoration: none;
+}
+
+.baris-kirim-ulang {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: #334155;
+}
+
+.tombol-kirim-ulang {
+  color: #0F172A;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 4px;
+}
+
+.baris-bawah {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+
+.baris-bawah a {
+  color: #0F172A;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =====================================================================
+   TAMBAHAN: RESPONSIF (kode di atas tidak diubah)
+   ===================================================================== */
+@media (max-width: 520px) {
+  body {
+    padding: 14px;
+  }
+
+  .kartu-verifikasi {
+    padding: 26px 16px;
+  }
+
+  .kartu-verifikasi h2 {
+    font-size: 20px;
+  }
+
+  .deretan-kode-6 {
+    gap: 6px;
+  }
+
+  .kotak-kode {
+    width: 42px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .tombol-utama {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 340px) {
+  .kotak-kode {
+    width: 36px;
+    height: 44px;
+  }
+}
