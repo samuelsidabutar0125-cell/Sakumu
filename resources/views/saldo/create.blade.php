@@ -1,12 +1,12 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Isi Saldo - Dompet Sakumu</title>
+@extends('layouts.app')
+
+@section('title', 'Isi Saldo - Dompet Sakumu')
+
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/isi saldo.css') }}">
-  </head>
-  <body>
+@endpush
+
+@section('content')
     <main class="halaman-isi-saldo">
       <h1>Bulan Baru Semangat Baru</h1>
       <p class="subjudul-saldo">Yuk kontrol keuanganmu biar dompet aman sampai akhir bulan.</p>
@@ -51,7 +51,9 @@
         <p>Uang Saku bukan cuma untuk dihabiskan tapi untuk dikelola biar rencana jalan terus.</p>
       </div>
     </main>
+@endsection
 
+@push('scripts')
     <script>
       // Format pemisah ribuan otomatis (3.000.000) saat mengetik — backend SaldoRequest otomatis membersihkan titiknya
       const inputNominal = document.getElementById('nominal-saldo');
@@ -60,5 +62,4 @@
         this.value = angka ? Number(angka).toLocaleString('id-ID') : '';
       });
     </script>
-  </body>
-</html>
+@endpush

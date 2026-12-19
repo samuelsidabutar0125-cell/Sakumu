@@ -1,13 +1,12 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Transaksi Baru - Dompet SakuKu</title>
-    <link rel="stylesheet" href="{{ asset('css/kategori.css') }}">
-</head>
-<body>
+@extends('layouts.app')
 
+@section('title', 'Tambah Transaksi Baru - Dompet SakuKu')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/kategori.css') }}">
+@endpush
+
+@section('content')
     <main class="area-utama">
         <section class="kotak-transaksi">
             <h1>Tambah Transaksi Baru</h1>
@@ -112,7 +111,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@push('scripts')
     <script>
         function pilihKategori(tombol) {
             document.querySelectorAll('.item-kategori').forEach(btn => btn.classList.remove('aktif'));
@@ -133,5 +134,4 @@
             document.getElementById('modalSaldoKurang').style.display = 'none';
         }
     </script>
-</body>
-</html>
+@endpush
