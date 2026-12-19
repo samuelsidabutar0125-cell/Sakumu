@@ -1,12 +1,12 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analisis Keuangan - Dompet Sakumu</title>
+@extends('layouts.app')
+
+@section('title', 'Analisis Keuangan - Dompet Sakumu')
+
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/analisis.css') }}">
-</head>
-<body>
+@endpush
+
+@section('content')
     <div class="wadah">
         <h1 class="judul-halaman">Analisis Keuangan</h1>
 
@@ -83,7 +83,9 @@
             </form>
         </div>
     </div>
+@endsection
 
+@push('scripts')
     <script>
         const overlay = document.getElementById('overlayPopup');
 
@@ -97,5 +99,4 @@
             }
         });
     </script>
-</body>
-</html>
+@endpush
