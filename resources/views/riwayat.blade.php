@@ -1,12 +1,12 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Riwayat Transaksi - Dompet Sakumu</title>
+@extends('layouts.app')
+
+@section('title', 'Riwayat Transaksi - Dompet Sakumu')
+
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/riwayat.css') }}">
-</head>
-<body>
+@endpush
+
+@section('content')
     <div class="container">
         <h1>Riwayat Transaksi</h1>
 
@@ -54,5 +54,4 @@
             @endforelse
         </div>
     </div>
-</body>
-</html>
+@endsection
