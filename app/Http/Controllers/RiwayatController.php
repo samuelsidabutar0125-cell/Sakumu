@@ -12,6 +12,6 @@ class RiwayatController extends Controller
 
     public function index(RiwayatRequest $request)
     {
-        return view('riwayat', $this->riwayatService->perBulan(Auth::id(), $request->validated('bulan')));
+        return view('riwayat', $this->riwayatService->perBulan(Auth::user(), $request->validated('bulan')));
     }
 }

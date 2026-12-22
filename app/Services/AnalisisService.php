@@ -2,30 +2,33 @@
 
 namespace App\Services;
 
+use App\Models\Kategori;
 use App\Models\Transaksi;
 
 class AnalisisService
 {
     public function rincian(int $userId, string $dari, string $sampai): array
     {
-        $rincian = Transaksi::with('kategori')
-            ->where('user_id', $userId)
+        $total = Transaksi::where('user_id', $userId)
             ->where('jenis', 'pengeluaran')
-            ->whereBetween('tanggal', [$dari, $sampai])
-            ->get()
+            ->whereDate('tanggal', '>=', $dari)
+            ->whereDate('tanggal', '<=', $sampai)
+            ->selectRaw('kategori_id, SUM(nominal) as total')
             ->groupBy('kategori_id')
-            ->map(fn ($grup) => [
-                'kategori' => $grup->first()->kategori->nama_kategori ?? 'Lainnya',
-                'total' => (float) $grup->sum('nominal'),
-            ])
-            ->sortByDesc('total')
-            ->values();
+            ->pluck('total', 'kategori_id');
+
+        // Semua kategori tetap tampil (termasuk Rp 0), seperti frontend asli
+        $rincian = Kategori::orderBy('id')->get()->map(fn (Kategori $k) => [
+            'kategori' => $k->label(),
+            'ikon' => $k->ikon(),
+            'total' => (float) ($total[$k->id] ?? 0),
+        ]);
 
         return [
             'dari' => $dari,
             'sampai' => $sampai,
             'rincian' => $rincian,
-            'totalPengeluaran' => (float) $rincian->sum('total'),
+            'totalPengeluaran' => (float) $total->sum(),
         ];
     }
 }
