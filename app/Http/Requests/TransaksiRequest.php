@@ -13,13 +13,14 @@ class TransaksiRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $this->merge(['nominal' => preg_replace('/\D/', '', (string) $this->input('nominal'))]);
+        $nominal = $this->input('nominal');
+        $this->merge(['nominal' => is_string($nominal) ? str_replace(['.', ' '], '', $nominal) : null]);
     }
 
     public function rules(): array
     {
         return [
-            'kategori_id' => ['required', 'exists:kategori,id'],
+            'kategori_id' => ['bail', 'required', 'integer', 'exists:kategori,id'],
             'keterangan' => ['nullable', 'string', 'max:255'],
             'nominal' => ['required', 'integer', 'min:1', 'max:999999999999'],
         ];
@@ -28,11 +29,14 @@ class TransaksiRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'kategori_id.required' => 'Pilih kategori terlebih dahulu!',
+            'kategori_id.required' => 'Mohon pilih kategori dulu sebelum melanjutkan!',
+            'kategori_id.integer' => 'Kategori tidak ditemukan.',
             'kategori_id.exists' => 'Kategori tidak ditemukan.',
+            'keterangan.max' => 'Keterangan maksimal 255 karakter.',
             'nominal.required' => 'Isi nominal saldo!',
             'nominal.integer' => 'Nominal harus berupa angka.',
             'nominal.min' => 'Nominal harus lebih dari 0.',
+            'nominal.max' => 'Nominal terlalu besar.',
         ];
     }
 }
