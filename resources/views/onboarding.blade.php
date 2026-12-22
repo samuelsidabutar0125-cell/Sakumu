@@ -18,6 +18,8 @@
       </div>
 
       <div class="kolom-kanan">
+        {{-- .nav-atas ganda mengikuti frontend asli (memengaruhi jarak tombol) --}}
+        <div class="nav-atas">
         <div class="nav-atas">
           <a href="{{ route('login') }}" class="tombol-login">
             <img src="{{ asset('assets/masuk.png') }}" alt="masuk" />
@@ -28,6 +30,7 @@
             <img src="{{ asset('assets/akun.png') }}" alt="daftar akun" />
             <span>Daftar akun</span>
           </a>
+        </div>
         </div>
 
         <div class="fitur-slider">

@@ -39,7 +39,7 @@
                     </summary>
                     <ul class="submenu-profil">
                         <li><a href="{{ route('profil.show') }}">Data Pribadi</a></li>
-                        <li><a href="{{ route('profil.show') }}">Ganti Akun</a></li>
+                        <li><a href="{{ route('akun.index') }}">Ganti Akun</a></li>
                     </ul>
                 </details>
             </li>
@@ -47,14 +47,24 @@
     </div>
 
     <div class="sidebar-bawah">
-        <form method="POST" action="{{ route('logout') }}" style="margin: 0; width: 100%;">
+        {{-- Tampilan persis frontend; logout tetap dikirim lewat POST + CSRF --}}
+        <a href="#" class="btn-keluar" onclick="keluarAkun(event)">
+            <img src="{{ asset('assets/keluar1.png') }}" alt="keluar">
+            <span>keluar</span>
+        </a>
+        <form id="form-keluar" method="POST" action="{{ route('logout') }}" hidden>
             @csrf
-            <button type="submit" class="btn-keluar" style="background: none; border: none; width: 100%; cursor: pointer; text-align: left;">
-                <img src="{{ asset('assets/keluar1.png') }}" alt="keluar">
-                <span>keluar</span>
-            </button>
         </form>
     </div>
 </div>
 
 <label for="toggle-sidebar" class="lapisan-sidebar" aria-label="Tutup sidebar"></label>
+
+<script>
+    function keluarAkun(event) {
+        event.preventDefault();
+        if (confirm('Yakin ingin keluar dari Dompet Sakumu')) {
+            document.getElementById('form-keluar').submit();
+        }
+    }
+</script>

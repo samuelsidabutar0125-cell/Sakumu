@@ -1,6 +1,7 @@
 @extends('layouts.app')
+@section('hide_sidebar', true)
 
-@section('title', 'Riwayat Transaksi - Dompet Sakumu')
+@section('title', 'Riwayat Transaksi Sakumu')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/riwayat.css') }}">
@@ -20,7 +21,7 @@
                 <label for="pilihBulan">Bulan :</label>
                 <select id="pilihBulan" name="bulan" onchange="this.form.submit()">
                     @foreach ($daftarBulan as $kode => $nama)
-                        <option value="{{ $kode }}" {{ $bulan === $kode ? 'selected' : '' }}>
+                        <option value="{{ $kode }}" @selected($bulan === $kode)>
                             {{ $nama }}
                         </option>
                     @endforeach
@@ -31,21 +32,24 @@
 
         <div id="daftarRiwayat" class="daftar-riwayat">
             <h2 class="judul-bulan">{{ $labelBulan }}</h2>
-            <p style="font-size: 13px; color: #666; margin-top: -8px; margin-bottom: 16px;">
-                Mencatat sejak {{ $mulaiMencatat }}
-            </p>
 
             @forelse ($transaksi as $item)
-                <div class="item-riwayat" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #eee;">
-                    <div>
-                        <strong style="display: block;">{{ $item->keterangan }}</strong>
-                        <small style="color: #666;">
-                            {{ $item->kategori->nama_kategori ?? 'Lainnya' }} &bull; {{ \Carbon\Carbon::parse($item->tanggal)->locale('id')->translatedFormat('d F Y') }}
-                        </small>
+                @php
+                    $masuk = $item->jenis === 'pemasukan';
+                    $kategori = $masuk ? 'Pemasukan' : ($item->kategori?->label() ?? 'Lainnya');
+                @endphp
+                <div class="baris">
+                    <div class="waktu" style="display: flex; align-items: center; gap: 8px;">
+                        @unless ($masuk)
+                            <img src="{{ asset('assets/'.($item->kategori?->ikon() ?? 'lainnya.png')) }}" alt="" style="width: 22px; height: 22px; object-fit: contain;">
+                        @endunless
+                        <span>{{ $item->waktu() }}</span>
                     </div>
-                    <span style="font-weight: 700; color: #e74c3c;">
-                        - Rp {{ number_format($item->nominal, 0, ',', '.') }}
-                    </span>
+                    <div class="keterangan" style="display: flex; align-items: center; justify-content: flex-start; gap: 10px; flex-wrap: wrap;">
+                        <span>{{ $item->keterangan }}</span>
+                        <span style="font-weight: 500; font-size: 0.85em; padding: 3px 10px; border-radius: 999px; {{ $masuk ? 'background: #dcfce7; color: #166534;' : 'background: #f1f5f9; color: #475569;' }}">{{ $kategori }}</span>
+                    </div>
+                    <div class="nominal {{ $masuk ? 'pemasukan' : '' }}">{{ $masuk ? '+' : '-' }}RP {{ number_format($item->nominal, 0, ',', '.') }}</div>
                 </div>
             @empty
                 <div class="kotak-kosong">
@@ -55,3 +59,12 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script>
+        document.getElementById('ikonPanahBulan').addEventListener('click', function () {
+            const pilih = document.getElementById('pilihBulan');
+            pilih.showPicker ? pilih.showPicker() : pilih.focus();
+        });
+    </script>
+@endpush
