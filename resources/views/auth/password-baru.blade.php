@@ -30,11 +30,9 @@
           </button>
         </div>
 
-        @error('password')
-          <p id="pesan-status" class="pesan-status" style="color: #e74c3c;">{{ $message }}</p>
-        @enderror
+        <p id="pesan-status" class="pesan-status">{{ $errors->first('password') }}</p>
 
-        <button type="submit" id="btn-simpan-sandi" class="tombol-utama">
+        <button type="submit" id="btn-simpan-sandi" class="tombol-utama" style="font-family: inherit;">
           Simpan Kata Sandi Baru
         </button>
       </form>

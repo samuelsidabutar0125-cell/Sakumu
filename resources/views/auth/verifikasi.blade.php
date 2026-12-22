@@ -11,7 +11,7 @@
       <h2>MASUKKAN KODE VERIFIKASI</h2>
       <p class="deskripsi-langkah">
         Masukkan 6 digit kode verifikasi yang dikirim ke
-        <strong id="tujuan-email">{{ session('reset_email', 'email Anda') }}</strong>. Berlaku selama 5 menit.
+        <strong id="tujuan-email">{{ $email }}</strong>. Berlaku selama 5 menit.
       </p>
 
       @if (session('otp_demo'))
@@ -37,23 +37,21 @@
           Sisa waktu: <span id="teks-timer">05:00</span>
         </p>
 
-        @error('otp')
-          <p id="pesan-status" class="pesan-status" style="color: #e74c3c;">{{ $message }}</p>
-        @enderror
+        <p id="pesan-status" class="pesan-status">{{ $errors->first('otp') ?: $errors->first('email') }}</p>
 
-        <button type="submit" id="btn-verifikasi-kode" class="tombol-utama" style="border: none; cursor: pointer; width: 100%;">
+        <button type="submit" id="btn-verifikasi-kode" class="tombol-utama" style="font-family: inherit;">
           Verifikasi
         </button>
       </form>
 
       <div class="baris-kirim-ulang">
         <span class="teks-belum-menerima">Belum menerima kode?</span>
-        <form method="POST" action="{{ route('password.email') }}" style="display: inline;">
+        <a href="#" id="btn-kirim-ulang" class="tombol-kirim-ulang" onclick="event.preventDefault(); document.getElementById('form-kirim-ulang').submit();">
+          Kirim Ulang
+        </a>
+        <form id="form-kirim-ulang" method="POST" action="{{ route('password.email') }}" hidden>
           @csrf
-          <input type="hidden" name="email" value="{{ session('reset_email') }}">
-          <button type="submit" id="btn-kirim-ulang" class="tombol-kirim-ulang" style="background: none; border: none; cursor: pointer; padding: 0; font: inherit;">
-            Kirim Ulang
-          </button>
+          <input type="hidden" name="email" value="{{ $email }}">
         </form>
       </div>
 
@@ -99,19 +97,24 @@
 
       document.getElementById('form-verifikasi').addEventListener('submit', perbaruiOtp);
 
-      // Hitung mundur 5 menit
-      let sisaDetik = 300;
+      // Hitung mundur sesuai masa berlaku kode di server (tidak reset saat halaman dimuat ulang)
+      let sisaDetik = {{ $sisaDetik }};
       const teksTimer = document.getElementById('teks-timer');
-      const interval = setInterval(() => {
-        if (sisaDetik <= 0) {
-          clearInterval(interval);
-          teksTimer.textContent = '00:00';
-          return;
-        }
-        sisaDetik--;
+
+      function tampilkanSisa() {
         const menit = String(Math.floor(sisaDetik / 60)).padStart(2, '0');
         const detik = String(sisaDetik % 60).padStart(2, '0');
         teksTimer.textContent = `${menit}:${detik}`;
+      }
+
+      tampilkanSisa();
+      const interval = setInterval(() => {
+        sisaDetik = Math.max(0, sisaDetik - 1);
+        tampilkanSisa();
+        if (sisaDetik === 0) {
+          clearInterval(interval);
+          document.getElementById('pesan-status').textContent = 'Waktu habis! Silakan klik kirim ulang.';
+        }
       }, 1000);
     </script>
   </body>

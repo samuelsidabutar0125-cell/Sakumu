@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('hide_sidebar', true)
 
 @section('title', 'Tambah Transaksi Baru - Dompet SakuKu')
 
@@ -11,36 +12,16 @@
         <section class="kotak-transaksi">
             <h1>Tambah Transaksi Baru</h1>
 
-            @php
-                $ikonKategori = [
-                    'Makanan/Minuman' => 'makanan.png',
-                    'Transportasi' => 'transportasi.png',
-                    'Pendidikan/Tugas' => 'pendidikan.png',
-                    'Tempat Tinggal' => 'tempat tinggal.png',
-                    'Kebutuhan Lainnya' => 'lainnya.png',
-                ];
-            @endphp
-
             <div class="grup-kategori">
                 <label class="judul-bagian">Pilih kategori</label>
                 <div class="daftar-kategori">
                     @foreach ($daftarKategori as $kat)
-                        @php
-                            $gambar = $ikonKategori[$kat->nama_kategori] ?? 'lainnya.png';
-                        @endphp
-                        <button
-                            type="button"
-                            class="item-kategori {{ old('kategori_id') == $kat->id ? 'aktif' : '' }}"
-                            data-id="{{ $kat->id }}"
-                            onclick="pilihKategori(this)">
-                            <img src="{{ asset('assets/' . $gambar) }}" alt="{{ $kat->nama_kategori }}">
-                            <span>{!! str_replace('/', '/<br>', e($kat->nama_kategori)) !!}</span>
+                        <button type="button" class="item-kategori {{ old('kategori_id') == $kat->id ? 'aktif' : '' }}" data-id="{{ $kat->id }}">
+                            <img src="{{ asset('assets/'.$kat->ikon()) }}" alt="{{ $kat->label() }}">
+                            <span>{!! str_replace(['/', 'kebutuhan '], ['/<br>', 'kebutuhan<br>'], e($kat->label())) !!}</span>
                         </button>
                     @endforeach
                 </div>
-                @error('kategori_id')
-                    <small style="color: #e74c3c; display: block; margin-top: 6px;">{{ $message }}</small>
-                @enderror
             </div>
 
             <form id="formTransaksi" class="form-transaksi" method="POST" action="{{ route('transaksi.store') }}">
@@ -50,33 +31,12 @@
                 <div class="baris-input">
                     <div class="kolom-input">
                         <label for="keterangan">Keterangan Tambahan</label>
-                        <input
-                            type="text"
-                            id="keterangan"
-                            name="keterangan"
-                            value="{{ old('keterangan') }}"
-                            class="input-keterangan"
-                            placeholder="Misal : makan siang"
-                            required>
-                        @error('keterangan')
-                            <small style="color: #e74c3c; display: block; margin-top: 4px;">{{ $message }}</small>
-                        @enderror
+                        <input type="text" id="keterangan" name="keterangan" value="{{ old('keterangan') }}" class="input-keterangan" maxlength="255" placeholder="Misal : makan siang">
                     </div>
 
                     <div class="kolom-input">
                         <label for="nominal">Nominal Rupiah</label>
-                        <input
-                            type="text"
-                            id="nominal"
-                            name="nominal"
-                            value="{{ old('nominal') }}"
-                            class="input-nominal"
-                            inputmode="numeric"
-                            placeholder="RP 30.000"
-                            required>
-                        @error('nominal')
-                            <small style="color: #e74c3c; display: block; margin-top: 4px;">{{ $message }}</small>
-                        @enderror
+                        <input type="text" id="nominal" name="nominal" value="{{ old('nominal') ? number_format((int) old('nominal'), 0, ',', '.') : '' }}" class="input-nominal" inputmode="numeric" placeholder="RP 30.000">
                     </div>
                 </div>
 
@@ -89,10 +49,10 @@
     </main>
 
     <!-- Notifikasi saat saldo habis -->
-    <div id="modalSaldoHabis" class="lapisan-modal" style="{{ session('saldo_habis') ? 'display: flex;' : '' }}">
+    <div id="modalSaldoHabis" class="lapisan-modal" @if ($saldoHabis) style="display: flex;" @endif>
         <div class="isi-modal">
-            <span class="tombol-tutup" onclick="tutupSaldoHabis()">X</span>
-            <div class="notif-card gagal" style="display: block;">
+            <span class="tombol-tutup" onclick="tutupModal('modalSaldoHabis')">X</span>
+            <div class="notif-card gagal">
                 <img src="{{ asset('assets/dompet marah.png') }}" alt="Dompet marah">
                 <h4 class="notif-title">Saldo Habis</h4>
                 <p class="notif-desc">Kamu sadar gak sih, Saldo kamu saat ini Rp0?</p>
@@ -101,13 +61,13 @@
     </div>
 
     <!-- Notifikasi saat nominal melebihi saldo -->
-    <div id="modalSaldoKurang" class="lapisan-modal" style="{{ session('saldo_kurang') || $errors->has('saldo') ? 'display: flex;' : '' }}">
+    <div id="modalSaldoKurang" class="lapisan-modal" @if ($errors->has('saldo') && ! $saldoHabis) style="display: flex;" @endif>
         <div class="isi-modal">
-            <span class="tombol-tutup" onclick="tutupSaldoKurang()">X</span>
-            <div class="notif-card gagal" style="display: block;">
+            <span class="tombol-tutup" onclick="tutupModal('modalSaldoKurang')">X</span>
+            <div class="notif-card gagal">
                 <img src="{{ asset('assets/dompet sedih.png') }}" alt="Dompet sedih">
                 <h4 class="notif-title">Saldo Tidak Cukup</h4>
-                <p class="notif-desc">{{ $errors->first('saldo') ?: 'Maaf saldo anda tidak cukup!' }}</p>
+                <p class="notif-desc">Maaf saldo anda tidak cukup!</p>
             </div>
         </div>
     </div>
@@ -115,11 +75,14 @@
 
 @push('scripts')
     <script>
-        function pilihKategori(tombol) {
-            document.querySelectorAll('.item-kategori').forEach(btn => btn.classList.remove('aktif'));
-            tombol.classList.add('aktif');
-            document.getElementById('kategori_id').value = tombol.dataset.id;
-        }
+        const tombolKategori = document.querySelectorAll('.item-kategori');
+        tombolKategori.forEach(function (tombol) {
+            tombol.addEventListener('click', function () {
+                tombolKategori.forEach(t => t.classList.remove('aktif'));
+                tombol.classList.add('aktif');
+                document.getElementById('kategori_id').value = tombol.dataset.id;
+            });
+        });
 
         const inputNominal = document.getElementById('nominal');
         inputNominal.addEventListener('input', function () {
@@ -127,11 +90,37 @@
             this.value = angka ? Number(angka).toLocaleString('id-ID') : '';
         });
 
-        function tutupSaldoHabis() {
-            document.getElementById('modalSaldoHabis').style.display = 'none';
+        // Aturan: pilih kategori dulu, baru boleh mengisi keterangan dan nominal
+        const inputKategori = document.getElementById('kategori_id');
+        const kolomIsian = [document.getElementById('keterangan'), inputNominal];
+        const pesanPilihKategori = 'Mohon pilih kategori dulu sebelum melanjutkan!';
+
+        function aturKunci() {
+            kolomIsian.forEach(kolom => kolom.readOnly = !inputKategori.value);
         }
-        function tutupSaldoKurang() {
-            document.getElementById('modalSaldoKurang').style.display = 'none';
+
+        kolomIsian.forEach(function (kolom) {
+            kolom.addEventListener('focus', function () {
+                if (!inputKategori.value) {
+                    kolom.blur();
+                    alert(pesanPilihKategori);
+                }
+            });
+        });
+
+        tombolKategori.forEach(tombol => tombol.addEventListener('click', aturKunci));
+
+        document.getElementById('formTransaksi').addEventListener('submit', function (e) {
+            if (!inputKategori.value) {
+                e.preventDefault();
+                alert(pesanPilihKategori);
+            }
+        });
+
+        aturKunci();
+
+        function tutupModal(id) {
+            document.getElementById(id).style.display = 'none';
         }
     </script>
 @endpush

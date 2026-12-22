@@ -20,18 +20,12 @@
           <img src="{{ asset('assets/nama.png') }}" alt="ikon nama lengkap">
           <input type="text" id="nama-lengkap" name="name" value="{{ old('name') }}" placeholder="Masukkan Nama Lengkap Anda" required>
         </div>
-        @error('name')
-          <small style="color: #e74c3c; display: block; margin-top: -8px; margin-bottom: 10px;">{{ $message }}</small>
-        @enderror
 
         <label for="email">Email</label>
         <div class="input-box">
           <img src="{{ asset('assets/email.png') }}" alt="ikon Email">
           <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="Masukkan Email Yang Aktif" required>
         </div>
-        @error('email')
-          <small style="color: #e74c3c; display: block; margin-top: -8px; margin-bottom: 10px;">{{ $message }}</small>
-        @enderror
 
         <label for="kata-sandi">Kata Sandi</label>
         <div class="input-box">
@@ -45,9 +39,6 @@
             <img src="{{ asset('assets/mata-tutup.png') }}" alt="toggle kata sandi" id="gambar-mata">
           </button>
         </div>
-        @error('password')
-          <small style="color: #e74c3c; display: block; margin-top: -8px; margin-bottom: 10px;">{{ $message }}</small>
-        @enderror
 
         <button type="submit" class="tombol-daftar-sekarang">
           Daftar Sekarang
@@ -72,5 +63,6 @@
         }
       }
     </script>
-  </body>
+      @include('partials.pesan')
+</body>
 </html>
