@@ -3,40 +3,55 @@
 namespace App\Services;
 
 use App\Models\Transaksi;
+use App\Support\Bulan;
+use Carbon\Carbon;
 
 class DashboardService
 {
-    /** Batas dompet senang adalah di atas Rp 100.000 sesuai frontend baru. */
+    /** Di bawah angka ini ikon dompet menjadi sedih (sama dengan frontend). */
     private const BATAS_SALDO = 100000;
+
+    public function __construct(private SaldoService $saldoService) {}
 
     public function ringkasan(int $userId): array
     {
-        $total = Transaksi::where('user_id', $userId)
-            ->selectRaw('jenis, SUM(nominal) as total')
-            ->groupBy('jenis')
-            ->pluck('total', 'jenis');
+        $bulanIni = $this->saldoService->ringkasanBulan($userId, now());
 
-        $pemasukan = (float) ($total['pemasukan'] ?? 0);
-        $pengeluaran = (float) ($total['pengeluaran'] ?? 0);
-        $saldo = $pemasukan - $pengeluaran;
-
-        // Riwayat transaksi satu hari penuh (hari ini) untuk di-scroll di beranda
         $riwayatHariIni = Transaksi::with('kategori')
             ->where('user_id', $userId)
-            ->where('jenis', 'pengeluaran')
             ->whereDate('tanggal', now()->toDateString())
             ->orderByDesc('id')
             ->get();
 
         return [
-            'totalPemasukan' => $pemasukan,
-            'totalPengeluaran' => $pengeluaran,
-            'saldo' => $saldo,
-            'saldoRendah' => $saldo > 0 && $saldo <= self::BATAS_SALDO,
-            'saldoHabis' => $saldo <= 0,
-            'notifSukses' => $saldo > self::BATAS_SALDO,
+            'totalPemasukan' => $bulanIni['pemasukan'],
+            'totalPengeluaran' => $bulanIni['pengeluaran'],
+            'saldo' => $bulanIni['saldo'],
+            'dompetSedih' => $bulanIni['saldo'] < self::BATAS_SALDO,
             'riwayatHariIni' => $riwayatHariIni,
-            'riwayatTerbaru' => $riwayatHariIni, // Tetap dikirim agar kompatibel jika Blade masih memanggil nama lama
+            'periode' => Bulan::label(now()->format('Y-m')),
+            // notifikasi gagal: saldo habis sebelum ganti bulan
+            'notifGagal' => $bulanIni['saldo'] <= 0,
+            // notifikasi sukses: bulan sebelumnya masih menyisakan uang
+            'periodeSukses' => $this->periodeSukses($userId),
         ];
+    }
+
+    private function periodeSukses(int $userId): ?string
+    {
+        $terakhir = Transaksi::where('user_id', $userId)
+            ->where('jenis', 'pemasukan')
+            ->whereDate('tanggal', '<', now()->startOfMonth()->toDateString())
+            ->max('tanggal');
+
+        if (! $terakhir) {
+            return null;
+        }
+
+        $bulan = Carbon::parse($terakhir);
+
+        return $this->saldoService->ringkasanBulan($userId, $bulan)['saldo'] > 0
+            ? Bulan::label($bulan->format('Y-m'))
+            : null;
     }
 }
