@@ -18,6 +18,7 @@ class PasswordBaruRequest extends FormRequest
                 'required',
                 'string',
                 'min:8',
+                'max:72',
                 'confirmed',
                 'regex:/[!@#$%^&*()_+{}\[\]?<>.,;:\'|~`\-]/',
             ],
@@ -29,6 +30,7 @@ class PasswordBaruRequest extends FormRequest
         return [
             'password.required' => 'Kata sandi baru wajib diisi.',
             'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.max' => 'Kata sandi maksimal 72 karakter.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
             'password.regex' => 'Kata sandi harus mengandung setidaknya satu simbol.',
         ];

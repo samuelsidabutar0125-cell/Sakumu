@@ -14,7 +14,8 @@ class RegisterRequest extends FormRequest
     /** Dijalankan SEBELUM validasi: email selalu huruf kecil. */
     protected function prepareForValidation(): void
     {
-        $this->merge(['email' => strtolower(trim((string) $this->input('email')))]);
+        $email = $this->input('email');
+        $this->merge(['email' => is_string($email) ? strtolower(trim($email)) : '']);
     }
 
     public function rules(): array
@@ -23,7 +24,7 @@ class RegisterRequest extends FormRequest
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             // minimal 8 karakter dan mengandung minimal satu simbol
-            'password' => ['required', 'string', 'min:8', 'regex:/[!@#$%^&*()_+{}\[\]?<>.,;:\'|~`\-]/'],
+            'password' => ['required', 'string', 'min:8', 'max:72', 'regex:/[!@#$%^&*()_+{}\[\]?<>.,;:\'|~`\-]/'],
         ];
     }
 
@@ -36,6 +37,7 @@ class RegisterRequest extends FormRequest
             'email.unique' => 'Email ini sudah terdaftar.',
             'password.required' => 'Kata sandi wajib diisi.',
             'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.max' => 'Kata sandi maksimal 72 karakter.',
             'password.regex' => 'Kata sandi harus mengandung setidaknya satu simbol.',
         ];
     }
