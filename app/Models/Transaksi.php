@@ -26,6 +26,14 @@ class Transaksi extends Model
         ];
     }
 
+    /** Contoh: "22/12/2026 • 09:51" (jam hanya jika dicatat pada hari yang sama). */
+    public function waktu(): string
+    {
+        $jam = $this->created_at?->isSameDay($this->tanggal) ? ' • '.$this->created_at->format('H:i') : '';
+
+        return $this->tanggal->format('d/m/Y').$jam;
+    }
+
     /** Transaksi ini milik satu pengguna. */
     public function user(): BelongsTo
     {

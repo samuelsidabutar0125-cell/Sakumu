@@ -14,9 +14,9 @@ class RiwayatRequest extends FormRequest
     /** Format bulan salah/kosong -> pakai bulan ini. */
     protected function prepareForValidation(): void
     {
-        $bulan = (string) $this->query('bulan', '');
+        $bulan = $this->query('bulan');
 
-        if (! preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $bulan)) {
+        if (! is_string($bulan) || ! preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $bulan)) {
             $this->merge(['bulan' => now()->format('Y-m')]);
         }
     }

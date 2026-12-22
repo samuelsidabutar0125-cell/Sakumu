@@ -13,6 +13,10 @@ class SaldoController extends Controller
 
     public function create()
     {
+        if ($this->saldoService->sudahIsiBulanIni(Auth::id())) {
+            return redirect()->route('dashboard');
+        }
+
         return view('saldo.create', $this->saldoService->opsiForm());
     }
 
