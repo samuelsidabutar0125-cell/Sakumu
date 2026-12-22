@@ -13,6 +13,11 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(KategoriSeeder::class);
 
+        // Akun contoh (password diketahui umum) HANYA untuk komputer lokal
+        if (! app()->isLocal()) {
+            return;
+        }
+
         // Akun contoh untuk demo ke dosen: demo@sakumu.test / Demo@1234
         $demo = User::firstOrCreate(
             ['email' => 'demo@sakumu.test'],
@@ -50,7 +55,7 @@ class DatabaseSeeder extends Seeder
                 'kategori_id' => $idKategori[$namaKategori],
                 'jenis' => 'pengeluaran',
                 'nominal' => $nominal,
-                'tanggal' => $awalBulan->copy()->addDays($hari)->toDateString(),
+                'tanggal' => $awalBulan->copy()->addDays($hari)->min(now())->toDateString(),
                 'keterangan' => $keterangan,
             ]);
         }
