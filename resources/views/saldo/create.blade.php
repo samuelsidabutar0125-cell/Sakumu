@@ -1,6 +1,7 @@
 @extends('layouts.app')
+@section('hide_sidebar', true)
 
-@section('title', 'Isi Saldo - Dompet Sakumu')
+@section('title', 'Isi Saldo Sakumu')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/isi saldo.css') }}">
@@ -10,12 +11,6 @@
     <main class="halaman-isi-saldo">
       <h1>Bulan Baru Semangat Baru</h1>
       <p class="subjudul-saldo">Yuk kontrol keuanganmu biar dompet aman sampai akhir bulan.</p>
-
-      @if (session('sukses'))
-        <p style="color: green; font-size: 13px; text-align: center; margin-bottom: 10px;">
-          {{ session('sukses') }}
-        </p>
-      @endif
 
       <form method="POST" action="{{ route('saldo.store') }}">
         @csrf
@@ -27,21 +22,15 @@
             </option>
           @endforeach
         </select>
-        @error('bulan')
-          <small style="color: #e74c3c; display: block; margin-top: 4px; margin-bottom: 10px;">{{ $message }}</small>
-        @enderror
 
         <label for="nominal-saldo">Masukkan nominal uang saku bulanan dari orangmu untuk mulai mencatat.</label>
 
         <div class="kotak-nominal">
           <span class="awalan-rp">RP</span>
-          <input type="text" id="nominal-saldo" name="nominal" value="{{ old('nominal') }}" inputmode="numeric" placeholder="3.000.000" required>
+          <input type="text" id="nominal-saldo" name="nominal" value="{{ old('nominal') ? number_format((int) old('nominal'), 0, ',', '.') : '' }}" inputmode="numeric" placeholder="3.000.000" required>
         </div>
-        @error('nominal')
-          <small style="color: #e74c3c; display: block; margin-top: -6px; margin-bottom: 10px;">{{ $message }}</small>
-        @enderror
 
-        <button type="submit" class="tombol-mulai-catat" style="border: none; cursor: pointer; width: 100%;">
+        <button type="submit" class="tombol-mulai-catat" style="font-family: inherit;">
           Mulai Catat Bulan Ini
         </button>
       </form>

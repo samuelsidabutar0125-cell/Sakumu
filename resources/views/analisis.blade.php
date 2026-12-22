@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('hide_sidebar', true)
 
 @section('title', 'Analisis Keuangan - Dompet Sakumu')
 
@@ -41,7 +42,7 @@
                 <tbody id="isiTabelKategori">
                     @forelse ($rincian as $row)
                         <tr>
-                            <td>{{ $row['kategori'] }}</td>
+                            <td><img src="{{ asset('assets/'.$row['ikon']) }}" alt="{{ $row['kategori'] }}" style="width: 22px; height: 22px; object-fit: contain; vertical-align: middle; margin-right: 8px;">{{ $row['kategori'] }}</td>
                             <td class="kolom-kanan">Rp {{ number_format($row['total'], 0, ',', '.') }}</td>
                         </tr>
                     @empty
@@ -64,7 +65,7 @@
                 <span id="judulPopupRentang">Pilih Rentang Tanggal</span>
             </div>
 
-            <form method="GET" action="{{ route('analisis.index') }}" class="formulir-rentang">
+            <form method="GET" action="{{ route('analisis.index') }}" class="formulir-rentang" onsubmit="return cekRentang()">
                 <div class="baris-tanggal">
                     <div class="kolom-tanggal">
                         <label for="tanggalDari">Dari</label>
@@ -88,6 +89,14 @@
 @push('scripts')
     <script>
         const overlay = document.getElementById('overlayPopup');
+
+        function cekRentang() {
+            if (document.getElementById('tanggalDari').value > document.getElementById('tanggalSampai').value) {
+                alert("Tanggal 'Dari' tidak boleh melewati tanggal 'Sampai'!");
+                return false;
+            }
+            return true;
+        }
 
         function bukaPopupTanggal() {
             overlay.style.display = 'flex';
