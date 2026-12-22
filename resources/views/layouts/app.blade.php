@@ -8,20 +8,26 @@
 </head>
 <body>
 
-    {{-- Sidebar navigasi global --}}
-    @include('partials.navbar')
-
-    {{-- Isi utama halaman --}}
-    <div class="main-content">
-        <div class="topbar-atas">
-            <label for="toggle-sidebar" class="hamburger-btn" aria-label="Buka atau tutup sidebar">
-                <img src="{{ asset('assets/menu sidebar.png') }}" alt="menu">
-            </label>
-        </div>
-
+    {{-- Hanya dashboard yang punya sidebar (sama seperti frontend asli).
+         Halaman lain memakai @section('hide_sidebar', true) dan dirender
+         TANPA div pembungkus, agar flex/centering di CSS-nya tetap bekerja. --}}
+    @if (View::hasSection('hide_sidebar'))
         @yield('content')
-    </div>
+    @else
+        @include('partials.navbar')
 
+        <div class="main-content">
+            <div class="topbar-atas">
+                <label for="toggle-sidebar" class="hamburger-btn" aria-label="Buka atau tutup sidebar">
+                    <img src="{{ asset('assets/menu sidebar.png') }}" alt="menu">
+                </label>
+            </div>
+
+            @yield('content')
+        </div>
+    @endif
+
+    @include('partials.pesan')
     @stack('scripts')
 </body>
 </html>
