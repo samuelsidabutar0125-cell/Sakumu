@@ -20,11 +20,9 @@
           <label for="email-reset">Email</label>
           <input type="email" id="email-reset" name="email" value="{{ old('email') }}" placeholder="nama@email.com" required>
 
-          @error('email')
-            <p id="pesan-status" class="pesan-status" style="color: #e74c3c;">{{ $message }}</p>
-          @enderror
+          <p id="pesan-status" class="pesan-status">{{ $errors->first('email') }}</p>
 
-          <button type="submit" id="btn-kirim-kode" class="tombol-utama" style="border: none; cursor: pointer; width: 100%;">
+          <button type="submit" id="btn-kirim-kode" class="tombol-utama" style="font-family: inherit;">
             Kirim Kode
           </button>
         </form>
