@@ -1,36 +1,55 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ganti Akun - Dompet SakuKu</title>
-    <link rel="stylesheet" href="../css/ganti akun.css">
-</head>
-<body>
+@extends('layouts.app')
+@section('hide_sidebar', true)
 
+@section('title', 'Ganti Akun - Dompet SakuKu')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/ganti akun.css') }}">
+@endpush
+
+@section('content')
     <main class="halaman-ganti-akun">
         <h1>Ganti Akun</h1>
 
         <div class="daftar-akun">
-            <a href="dashsboard.html" class="kartu-akun aktif">
-                <img src="../assets/profil3.png" alt="Nama User" class="avatar-akun">
-                <div class="detail-akun">
-                    <p class="nama-akun">Nama User</p>
-                    <p class="email-akun">Nama User@gmail.com</p>
-                </div>
-                <img src="../assets/ceklis.png" alt="Sedang dipakai" class="ikon-tanda-aktif aktif">
-            </a>
+            @foreach ($daftarAkun as $akun)
+                @php $aktif = $akun->id === auth()->id(); @endphp
+                <a href="{{ $aktif ? route('dashboard') : '#' }}" class="kartu-akun {{ $aktif ? 'aktif' : '' }}"
+                   @unless ($aktif) onclick="event.preventDefault(); gantiAkun({{ $akun->id }});" @endunless>
+                    @if ($akun->avatar)
+                        <img src="{{ asset('assets/'.$akun->avatar) }}" alt="{{ $akun->name }}" class="avatar-akun">
+                    @else
+                        <div class="avatar-akun" style="background-color: #ffffff;"></div>
+                    @endif
+                    <div class="detail-akun">
+                        <p class="nama-akun">{{ $akun->name }}</p>
+                        <p class="email-akun">{{ $akun->email }}</p>
+                    </div>
+                    <img src="{{ asset('assets/ceklis.png') }}" alt="Sedang dipakai" class="ikon-tanda-aktif {{ $aktif ? 'aktif' : '' }}">
+                </a>
+            @endforeach
         </div>
 
         <div class="aksi-ganti-akun">
-            <a href="login.html" class="tombol-masuk-akun-lain">
-                <img src="../assets/user-plus.png" alt="Tambah Akun" class="ikon-tambah-akun">
+            <a href="#" class="tombol-masuk-akun-lain" onclick="event.preventDefault(); gantiAkun('');">
+                <img src="{{ asset('assets/user-plus.png') }}" alt="Tambah Akun" class="ikon-tambah-akun">
                 <span>Masuk dengan Akun lain</span>
             </a>
-            <a href="dashsboard.html" class="tombol-kembali">kembali</a>
+            <a href="{{ route('dashboard') }}" class="tombol-kembali">kembali</a>
         </div>
-    </main>
 
-    <script src="../js/ganti akun.js"></script>
-</body>
-</html>
+        <form id="form-ganti-akun" method="POST" action="{{ route('akun.ganti') }}" hidden>
+            @csrf
+            <input type="hidden" name="id" id="id-akun">
+        </form>
+    </main>
+@endsection
+
+@push('scripts')
+    <script>
+        function gantiAkun(id) {
+            document.getElementById('id-akun').value = id;
+            document.getElementById('form-ganti-akun').submit();
+        }
+    </script>
+@endpush
